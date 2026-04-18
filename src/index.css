@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    @apply min-h-screen bg-primary text-white antialiased;
+  }
+
+  body {
+    @apply m-0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.accent') theme('colors.surface');
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-accent/70 hover:bg-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bounce,
+    .animate-heroGlow,
+    .animate-pulse {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /**
+   * Blog post body typography — applied via .prose-affiliate on the wrapper div.
+   * Avoids the @tailwindcss/typography plugin dependency.
+   */
+  .prose-affiliate {
+    @apply text-base leading-relaxed text-muted;
+  }
+  .prose-affiliate h2 {
+    @apply mt-10 mb-4 font-display text-2xl font-bold text-white scroll-mt-28;
+  }
+  .prose-affiliate p {
+    @apply mb-5 leading-[1.85];
+  }
+  .prose-affiliate a {
+    @apply text-accent underline underline-offset-2 hover:text-glow transition-colors;
+  }
+  .prose-affiliate strong {
+    @apply font-semibold text-white;
+  }
+  .prose-affiliate ul {
+    @apply mb-5 list-disc pl-5 space-y-1.5;
+  }
+  .prose-affiliate ol {
+    @apply mb-5 list-decimal pl-5 space-y-1.5;
+  }
+  .prose-affiliate li {
+    @apply text-muted;
+  }
+  .prose-affiliate blockquote {
+    @apply my-6 border-l-2 border-accent/60 pl-5 italic text-muted/80;
+  }
+  .prose-affiliate code {
+    @apply rounded bg-surface px-1.5 py-0.5 text-sm font-mono text-glow;
+  }
+  .prose-affiliate pre {
+    @apply my-6 overflow-x-auto rounded-xl bg-surface p-5 text-sm font-mono;
+  }
+  .prose-affiliate hr {
+    @apply my-8 border-white/10;
+  }
+
+
+  /**
+   * Asymmetric masonry: 2 tall cards (left), 3 shorter (right).
+   * Mobile: single column stack in reading order.
+   */
+  .portfolio-masonry {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-rows: repeat(6, minmax(72px, 1fr));
+    grid-template-areas:
+      'big1 sm1'
+      'big1 sm1'
+      'big1 sm2'
+      'big2 sm2'
+      'big2 sm3'
+      'big2 sm3';
+  }
+
+  @media (max-width: 767px) {
+    .portfolio-masonry {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-auto-rows: minmax(200px, auto);
+      grid-template-areas:
+        'big1'
+        'sm1'
+        'sm2'
+        'big2'
+        'sm3';
+    }
+  }
+}
